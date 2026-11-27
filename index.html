@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhesh Malik · Software Engineer, FinTech</title>
+<meta name="description" content="Siddhesh Malik – Software Engineer building backend systems, API integrations and reliable FinTech platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF8; --bg2:#F2F2EF; --card:#FFFFFF; --line:#E3E3DE;
+  --text:#1C1F23; --muted:#5F6670; --accent:#2F4F6F; --accent2:#7A5C3A;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+[data-theme="dark"]{
+  --bg:#16181B; --bg2:#1B1E22; --card:#1F2226; --line:#2E3238;
+  --text:#E4E6E9; --muted:#9AA1AA; --accent:#9DB4CC; --accent2:#C9A97E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* cursor glow */
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 6%,transparent),transparent 65%);
+  transform:translate(-50%,-50%);transition:opacity .3s}
+main,nav,footer{position:relative;z-index:1}
+
+/* nav */
+nav{position:sticky;top:0;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-weight:500;text-decoration:none;color:var(--accent)}
+.logo span{color:var(--muted)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-size:.92rem;color:var(--muted);position:relative}
+.links a.active,.links a:hover{color:var(--text)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+#menuBtn{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* hero */
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:60px 0}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:.9rem;margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.typed{font-family:var(--mono);font-size:clamp(1rem,2vw,1.25rem);color:var(--muted);margin:22px 0 28px;min-height:1.8em}
+.typed b{color:var(--text);font-weight:500}
+.caret{display:inline-block;width:10px;height:1.1em;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);max-width:540px;font-size:1.05rem}
+.ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid var(--accent);transition:transform .2s,background .2s,color .2s}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.photo-wrap{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:4/5}
+.photo{position:absolute;inset:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-wrap::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1.5px solid var(--accent);border-radius:30px;opacity:.35}
+.badge{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.82rem;box-shadow:0 6px 20px rgba(0,0,0,.08);animation:float 5s ease-in-out infinite}
+.badge b{display:block;color:var(--accent);font-family:var(--mono);font-size:1rem}
+.badge.b1{left:-46px;top:16%}
+.badge.b2{right:-36px;bottom:12%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px}
+.sec-head .num{font-family:var(--mono);color:var(--accent)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.5vw,2.6rem);letter-spacing:-.01em}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.stat .n{font-family:var(--serif);font-size:2.4rem;color:var(--accent);line-height:1}
+.stat .l{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about p{color:var(--muted);margin-bottom:16px;font-size:1.05rem}
+.about p strong{color:var(--text);font-weight:600}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;font-family:var(--mono);font-size:.9rem}
+.facts div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border:none}
+.facts span:first-child{color:var(--muted)}
+
+/* experience */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:28px}
+.job::before{content:"";position:absolute;left:-32px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;cursor:pointer;transition:border-color .25s}
+.job-card:hover{border-color:var(--accent)}
+.job-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job h3{font-size:1.2rem;font-weight:600}
+.job .role{color:var(--accent);font-size:.95rem}
+.job .date{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.job ul{list-style:none;max-height:0;overflow:hidden;transition:max-height .6s ease,margin .4s}
+.job.open ul{max-height:900px;margin-top:16px}
+.job li{color:var(--muted);padding:6px 0 6px 22px;position:relative}
+.job li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+.job li b{color:var(--text);font-weight:600}
+.toggle{font-family:var(--mono);font-size:.8rem;color:var(--accent);margin-top:10px;display:inline-block}
+
+/* skills */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 16px;font:inherit;font-size:.88rem;cursor:pointer;transition:all .2s}
+.chip.on,.chip:hover{border-color:var(--accent);color:var(--accent)}
+.grid-skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:opacity .3s,transform .3s,border-color .2s}
+.skill:hover{border-color:var(--accent)}
+.skill .s-cat{font-family:var(--mono);font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.skill .s-name{font-weight:600;margin-top:4px}
+.skill.dim{opacity:.35;transform:scale(.97)}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.edu-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.edu-card .score{font-family:var(--serif);font-size:2.2rem;color:var(--accent);line-height:1.1}
+.edu-card h3{font-size:1.05rem;margin-top:8px}
+.edu-card p{color:var(--muted);font-size:.9rem}
+.certs{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert{border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+.cert b{display:block}
+.cert span{color:var(--muted);font-size:.88rem;font-family:var(--mono)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.contact h2{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.1}
+.contact .sub{color:var(--muted);margin:18px 0 26px;font-size:1.05rem}
+.mail-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono)}
+.mail-line a{color:var(--accent);text-decoration:none;font-size:1.05rem}
+.copy{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.8rem}
+.copy:hover{color:var(--accent);border-color:var(--accent)}
+.socials{display:flex;gap:12px;margin-top:22px}
+.socials a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-size:.88rem;color:var(--muted)}
+.socials a:hover{color:var(--accent);border-color:var(--accent)}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.field{margin-bottom:18px;position:relative}
+.field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-family:var(--mono)}
+.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.field textarea{min-height:130px;resize:vertical}
+.field .err{color:#F87171;font-size:.78rem;margin-top:4px;display:none}
+.field.bad input,.field.bad textarea{border-color:#F87171}
+.field.bad .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.count{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.topics{display:flex;gap:8px;flex-wrap:wrap}
+.topics input{display:none}
+.topics label{border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:var(--sans);font-size:.85rem;color:var(--muted);margin:0}
+.topics input:checked+label{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+form .btn{width:100%;justify-content:center;border:none}
+.note{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
+
+/* toast */
+#toast{white-space:nowrap;position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--accent);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:600;font-size:.9rem;transition:transform .4s;z-index:50}
+#toast.show{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.to-top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20;font-size:1.1rem}
+.to-top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:left;padding-top:40px}
+  .photo-wrap{order:-1;width:min(260px,70vw)}
+  .badge.b1{left:-20px}.badge.b2{right:-14px}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:0}
+  .about,.contact{grid-template-columns:1fr}
+  .edu,.certs{grid-template-columns:1fr}
+  .links{position:fixed;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s}
+  .links.open{transform:none}
+  #menuBtn{display:block}
+  section{padding:72px 0}
+}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">siddhesh<span>.malik()</span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" title="Toggle theme" aria-label="Toggle theme">☾</button>
+    </div>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">// hello, world — I'm</div>
+        <h1>Siddhesh <em>Malik</em></h1>
+        <div class="typed"><span>&gt; </span><b id="typed"></b><span class="caret"></span></div>
+        <p class="lead">Software Engineer with ~3 years in FinTech, building mutual fund investment platforms, BSE StarMF integrations and secure, reliable transaction systems.</p>
+        <div class="ctas">
+          <a href="#contact" class="btn primary">✉ Get in touch</a>
+          <a href="assets/Siddhesh_malik_resume.pdf" download="Siddhesh_malik_resume.pdf" class="btn ghost">↓ Download résumé</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <div class="photo" id="photo"><img src="assets/photo.jpg" alt="Siddhesh Malik"></div>
+        <div class="badge b1"><b>BSE StarMF</b>Integration</div>
+        <div class="badge b2"><b>1,000+</b>investors served</div>
+      </div>
+    </header>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="n" data-count="3" data-suffix="">0</div><div class="l">Years in FinTech</div></div>
+      <div class="stat"><div class="n" data-count="1000" data-suffix="+">0</div><div class="l">Investors on platform</div></div>
+      <div class="stat"><div class="n" data-count="6" data-suffix="">0</div><div class="l">BSE workflows delivered end-to-end</div></div>
+      <div class="stat"><div class="n" data-count="9.6" data-dec="1" data-suffix="">0</div><div class="l">B.Tech CGPA</div></div>
+    </div>
+
+    <section id="about">
+      <div class="sec-head reveal"><span class="num">01.</span><h2>About me</h2><span class="rule"></span></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I'm a <strong>backend-focused Software Engineer</strong> at NorthPoint Fintech, where I build and maintain a platform used by Mutual Fund Distributors to onboard investors, manage portfolios, plan goals and place transactions.</p>
+          <p>Most of my work sits where money moves: <strong>BSE StarMF integrations</strong>, payment gateways, and secure API communication with JWT, JWS/JWE and RSA. When something breaks in production, I'm usually the one tracing it to the root cause.</p>
+          <p>I care about <strong>production reliability</strong>, clean APIs, and owning features from the first line of code to the last live issue. Lately I've been using AI tools for system design and debugging.</p>
+        </div>
+        <div class="facts reveal">
+          <div><span>role</span><span>Software Engineer</span></div>
+          <div><span>domain</span><span>FinTech · Mutual Funds</span></div>
+          <div><span>stack</span><span>ASP.NET MVC · C# · PHP</span></div>
+          <div><span>data</span><span>SQL Server · MySQL</span></div>
+          <div><span>based_in</span><span>Thane, Maharashtra</span></div>
+          <div><span>status</span><span style="color:var(--accent)">● open to opportunities</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head reveal"><span class="num">02.</span><h2>Experience</h2><span class="rule"></span></div>
+      <div class="timeline">
+        <div class="job open reveal">
+          <div class="job-card">
+            <div class="job-top">
+              <div><h3>NorthPoint Fintech Pvt. Ltd.</h3><div class="role">Software Engineer · Jun 2024 – Present &nbsp;|&nbsp; Executive Intern · Dec 2023 – May 2024</div></div>
+              <div class="date">Dec 2023 – Present</div>
+            </div>
+            <ul>
+              <li><b>FinTech platform:</b> Built and maintain a Mutual Fund Distributor platform for investor onboarding, portfolio management, goal planning, transactions and reporting for 1,000+ investors.</li>
+              <li><b>BSE StarMF integration:</b> Delivered end-to-end workflows: UCC creation, FATCA, mandate registration, purchase/SIP orders, order tracking and reconciliation.</li>
+              <li><b>Security &amp; payments:</b> Secured transactions with JWT, JWS/JWE, RSA encryption, OTP and token validation; integrated payment gateways.</li>
+              <li><b>Full-stack:</b> Developed REST APIs and web modules in ASP.NET MVC, C#, PHP, SuiteCRM MVC, JavaScript and jQuery.</li>
+              <li><b>Production support &amp; SQL:</b> Resolved live transaction issues; optimised SQL queries and wrote stored procedures, working with stakeholders and BSE support.</li>
+              <li><b>AI-assisted engineering:</b> Used AI tools for system design and root-cause debugging.</li>
+              <li><b>Ownership:</b> Key contributor in a lean team, driving feature delivery and third-party API integrations across business-critical modules.</li>
+            </ul>
+            <span class="toggle">[ − collapse ]</span>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div class="job-card">
+            <div class="job-top">
+              <div><h3>Trivia Software</h3><div class="role">Java Application Developer Intern</div></div>
+              <div class="date">Dec 2022 – Feb 2023</div>
+            </div>
+            <ul>
+              <li>Built an Employee Management System (attendance, leave, salary-tax calculation) using JSP, Hibernate and MySQL with OOP principles.</li>
+            </ul>
+            <span class="toggle">[ + expand ]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head reveal"><span class="num">03.</span><h2>Skills</h2><span class="rule"></span></div>
+      <div class="chips reveal" id="chips">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="domain">FinTech domain</button>
+        <button class="chip" data-f="backend">Backend</button>
+        <button class="chip" data-f="security">APIs &amp; Security</button>
+        <button class="chip" data-f="data">Database</button>
+        <button class="chip" data-f="frontend">Frontend</button>
+        <button class="chip" data-f="ai">AI-assisted</button>
+      </div>
+      <div class="grid-skills reveal" id="skillGrid"></div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head reveal"><span class="num">04.</span><h2>Education &amp; certifications</h2><span class="rule"></span></div>
+      <div class="edu">
+        <div class="edu-card reveal"><div class="score">9.6</div><h3>B.Tech · CGPA</h3><p>Pillai College of Engineering (University of Mumbai) · 2024</p></div>
+        <div class="edu-card reveal"><div class="score">87.38%</div><h3>HSC</h3><p>V.G. Vaze College, Mulund</p></div>
+        <div class="edu-card reveal"><div class="score">94.80%</div><h3>SSC</h3><p>S.B.M. Padwal Vidyalaya, Thane</p></div>
+      </div>
+      <div class="certs">
+        <div class="cert reveal"><b>Databases for Developers: Next Level</b><span>Oracle · Jul 2023</span></div>
+        <div class="cert reveal"><b>Introduction to Cloud</b><span>Cognitive Class · Sep 2023</span></div>
+        <div class="cert reveal"><b>PHP &amp; MySQL</b><span>Spoken Tutorial · Mar 2023</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="reveal">
+          <div class="eyebrow">05. what's next?</div>
+          <h2>Let's build something <em style="font-style:normal;color:var(--accent)">reliable</em>.</h2>
+          <p class="sub">Hiring for a backend or FinTech role, or just want to talk APIs and payments? Send me a message and I'll get back to you.</p>
+          <div class="mail-line">
+            <a href="mailto:Siddhesh17malik@gmail.com" id="mailLink">Siddhesh17malik@gmail.com</a>
+            <button class="copy" id="copyMail">copy</button>
+          </div>
+          <div class="mail-line" style="margin-top:10px;color:var(--muted)">+91 9137377057</div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/siddhesh-malik-972321232/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="assets/Siddhesh_malik_resume.pdf" download="Siddhesh_malik_resume.pdf">Résumé ↓</a>
+          </div>
+        </div>
+        <form id="contactForm" class="reveal" novalidate>
+          <div class="row2">
+            <div class="field"><label for="fName">your_name</label><input id="fName" placeholder="Jane Doe" autocomplete="name"><div class="err">Please enter your name</div></div>
+            <div class="field"><label for="fEmail">your_email</label><input id="fEmail" type="email" placeholder="jane@company.com" autocomplete="email"><div class="err">Please enter a valid email</div></div>
+          </div>
+          <div class="field">
+            <label>topic</label>
+            <div class="topics">
+              <input type="radio" name="topic" id="t1" value="Job opportunity" checked><label for="t1">Job opportunity</label>
+              <input type="radio" name="topic" id="t2" value="Freelance project"><label for="t2">Freelance project</label>
+              <input type="radio" name="topic" id="t3" value="Just saying hi"><label for="t3">Just saying hi</label>
+            </div>
+          </div>
+          <div class="field"><label for="fMsg">message</label><textarea id="fMsg" maxlength="1000" placeholder="Hi Siddhesh, I'd like to talk about…"></textarea><span class="count" id="count">0 / 1000</span><div class="err">Please write a short message (10+ characters)</div></div>
+          <button type="submit" class="btn primary">✉ Send message</button>
+          <p class="note">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Siddhesh Satish Malik</span><span>Designed &amp; built with care · Thane, India</span></div></footer>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<div id="toast"></div>
+
+<script>
+const EMAIL = "Siddhesh17malik@gmail.com";
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+$('#yr').textContent = new Date().getFullYear();
+
+/* toast */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* theme */
+(function(){
+  let saved=null; try{saved=localStorage.getItem('theme2')}catch(e){}
+  const set=d=>{if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;$('#theme').textContent=d?'☀':'☾'};
+  set(saved==='dark');
+  $('#theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';set(d);try{localStorage.setItem('theme2',d?'dark':'light')}catch(e){}};
+})();
+
+/* mobile menu */
+$('#menuBtn').onclick=()=>$('#links').classList.toggle('open');
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+
+/* cursor glow + photo tilt */
+const glow=$('#glow');
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+const photo=$('#photo');
+photo.parentElement.addEventListener('pointermove',e=>{
+  const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  photo.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;
+});
+photo.parentElement.addEventListener('pointerleave',()=>photo.style.transform='');
+
+/* typing */
+const roles=["Software Engineer","Backend Systems","API Integrations","Production Reliability","FinTech"];
+let ri=0,ci=0,del=false;
+(function type(){
+  const w=roles[ri];$('#typed').textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1500)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}
+})();
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target);
+}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){
+  const end=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suffix||'';const t0=performance.now(),d=1400;
+  (function f(t){const p=Math.min((t-t0)/d,1),v=end*(1-Math.pow(1-p,3));
+    el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN'))+suf;if(p<1)requestAnimationFrame(f)})(t0);
+}
+
+/* active nav + to-top */
+const secs=[...$$('section[id]')];
+addEventListener('scroll',()=>{
+  const y=scrollY+120;let cur='';secs.forEach(s=>{if(s.offsetTop<=y)cur=s.id});
+  $$('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  $('#toTop').classList.toggle('show',scrollY>600);
+},{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* experience accordion */
+$$('.job-card').forEach(c=>c.onclick=()=>{const j=c.parentElement;j.classList.toggle('open');c.querySelector('.toggle').textContent=j.classList.contains('open')?'[ − collapse ]':'[ + expand ]'});
+
+/* skills filter */
+const skills=[
+ ["domain","Mutual Funds"],["domain","BSE StarMF"],["domain","UCC / FATCA"],["domain","SIP & Mandates"],["domain","Payment Gateways"],["domain","Reconciliation"],
+ ["backend","ASP.NET MVC"],["backend","C#"],["backend","PHP"],["backend","SuiteCRM MVC"],["backend","Java (JSP, Hibernate, JDBC)"],
+ ["security","REST APIs"],["security","Third-party Integration"],["security","JWT"],["security","JWS / JWE"],["security","RSA Encryption"],["security","OTP Verification"],
+ ["data","SQL Server"],["data","Stored Procedures"],["data","Query Optimisation"],["data","MySQL"],
+ ["frontend","HTML & CSS"],["frontend","JavaScript"],["frontend","jQuery"],["frontend","Smarty"],["frontend","React Native"],
+ ["ai","AI-assisted System Design"],["ai","AI-assisted Debugging"],["ai","AI Code Review"]
+];
+const labels={domain:"FinTech",backend:"Backend",security:"APIs & Security",data:"Database",frontend:"Frontend",ai:"AI-assisted"};
+const grid=$('#skillGrid');
+skills.forEach(([c,n])=>{const d=document.createElement('div');d.className='skill';d.dataset.c=c;d.innerHTML=`<div class="s-cat">${labels[c]}</div><div class="s-name">${n}</div>`;grid.appendChild(d)});
+$$('.chip').forEach(ch=>ch.onclick=()=>{
+  $$('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');
+  const f=ch.dataset.f;$$('.skill').forEach(s=>s.classList.toggle('dim',f!=='all'&&s.dataset.c!==f));
+});
+
+/* copy email */
+$('#copyMail').onclick=async()=>{
+  try{await navigator.clipboard.writeText(EMAIL);toast('Email copied ✓')}
+  catch(e){const r=document.createRange();r.selectNode($('#mailLink'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Press Ctrl+C to copy')}
+};
+
+/* contact form → mailto */
+const msg=$('#fMsg');msg.oninput=()=>$('#count').textContent=msg.value.length+' / 1000';
+$('#contactForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('#fName'),mail=$('#fEmail');let ok=true;
+  const check=(el,cond)=>{el.parentElement.classList.toggle('bad',!cond);if(!cond)ok=false};
+  check(name,name.value.trim().length>1);
+  check(mail,/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()));
+  check(msg,msg.value.trim().length>=10);
+  if(!ok){toast('Please fix the highlighted fields');return}
+  const topic=document.querySelector('input[name=topic]:checked').value;
+  const subject=`[Portfolio] ${topic}: ${name.value.trim()}`;
+  const body=`${msg.value.trim()}\n\n---\nFrom: ${name.value.trim()}\nReply to: ${mail.value.trim()}\nSent via siddhesh.malik portfolio`;
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app…');
+  e.target.reset();$('#count').textContent='0 / 1000';
+};
+$$('.field input,.field textarea').forEach(el=>el.addEventListener('input',()=>el.parentElement.classList.remove('bad')));
+</script>
+</body>
+</html>
